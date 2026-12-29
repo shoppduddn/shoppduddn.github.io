@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두뜬의 비밀 서랍</title>
+<meta name="description" content="제가 월 300개 영상을 만들면서 직접 쓰는 자료들을 모아두었어요">
+<meta property="og:title" content="두뜬의 비밀 서랍">
+<meta property="og:description" content="제가 월 300개 영상을 만들면서 직접 쓰는 자료들을 모아두었어요">
+<meta name="theme-color" content="#1b141c">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{--spring:cubic-bezier(.34,1.56,.64,1);--bg:#1b141c;--card:#2a202b;--line:#46384a;--ink:#f7f0f3;--soft:#c3b3c0;--hot:#ff9a86;--dark:#2a1114;
+ color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,footer{max-width:560px;margin:auto;padding-inline:18px}
+header{background:linear-gradient(#3b2433,#1b141c);text-align:center;padding:28px 18px 8px;overflow:hidden}
+header svg{overflow:visible;display:block;width:min(100%,430px);margin:18px auto 0}
+h1{font-size:clamp(34px,10.5vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:10px 0 12px}
+header p{text-wrap:balance;margin:0 auto;max-width:19em;font-size:17px;color:#e6d8e0}
+a{color:inherit}
+.id{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--hot)}
+nav{position:relative;display:flex;gap:8px;padding:18px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+nav i{position:absolute;top:18px;left:0;height:calc(100% - 36px);width:calc((100% - (var(--c) - 1)*8px)/var(--c));border-radius:12px;background:var(--ink);transform:translateX(calc(var(--i,0)*(100% + 8px)));transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+nav button{position:relative;transition:color .25s;flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;font-weight:600;font-size:15px;padding:0 4px}
+nav button[aria-pressed=true]{border-color:transparent;color:var(--bg)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li{background:var(--card);border-radius:18px;overflow:hidden}
+li[hidden]{display:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px;text-decoration:none}
+h2{font-size:19px;line-height:1.3;letter-spacing:-.01em;margin:0 0 4px}
+.row p{margin:0;font-size:15px;color:var(--soft)}
+.row small{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+.act{min-height:44px;min-width:76px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;box-shadow:inset 0 0 0 1px #6a566e;font-weight:700;font-size:15px;padding:0 14px}
+.first{background:var(--hot);color:var(--dark)}
+.first p,.first small,.first summary{color:#4c2023}
+.first .act{background:var(--dark);color:#fff;box-shadow:none}
+.badge{font-size:14px;font-weight:700;margin:0 0 4px}
+summary{cursor:pointer;padding:0 18px;min-height:44px;font-size:14px;font-weight:600;color:var(--soft)}
+pre{margin:0 18px 18px;padding:16px;border-radius:12px;background:#150f16;color:var(--ink);font:15px/1.65 inherit;font-family:inherit;white-space:pre-wrap;user-select:text}
+footer{padding-block:36px 48px;text-align:center;color:var(--soft);font-size:14px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1 b{display:inline-block;font-weight:inherit;white-space:nowrap}
+h1 span{display:inline-block}
+li{position:relative;box-shadow:0 0 0 1px transparent;transition:translate .45s var(--spring),scale .2s,box-shadow .3s}
+.row,details{position:relative;z-index:1}
+li:active{scale:.975}
+.act{position:relative;overflow:hidden;isolation:isolate;transition:rotate .45s var(--spring),scale .45s var(--spring),color .25s,box-shadow .25s}
+.act::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--hot);translate:0 102%;transition:translate .35s cubic-bezier(.3,.9,.4,1)}
+.first .act::before{background:#fff}
+nav button,.id{transition:color .25s,translate .45s var(--spring),border-color .25s}
+@media(hover:hover){
+li:hover{translate:0 -4px;box-shadow:0 0 0 1px #ff9a8680,0 18px 26px -12px #000c}
+li:hover .act{rotate:-4deg;scale:1.06}
+a.row:hover .act,button.act:hover{color:var(--dark);box-shadow:none}
+a.row:hover .act::before,button.act:hover::before{translate:0 0}
+nav button:hover{translate:0 -3px;border-color:var(--hot)}
+nav button[aria-pressed=true]:hover{border-color:transparent;translate:none}
+.id:hover{translate:0 -2px}
+summary:hover{color:var(--ink)}
+.first summary:hover{color:var(--dark)}
+}
+.act:active,a.row:active .act{rotate:0deg;scale:.93;color:var(--dark);box-shadow:none}
+.act:active::before,a.row:active .act::before{translate:0 0}
+nav button:active{scale:.95}
+@media(prefers-reduced-motion:reduce){li,li:hover,.act,li:hover .act,.act::before,nav button,nav button:hover,nav i,.id:hover{transition:none;rotate:none;scale:none}li:hover,nav button:hover,.id:hover{translate:none}}
+.first::after{content:"";position:absolute;inset:0 auto 0 0;width:40%;pointer-events:none;background:linear-gradient(90deg,#fff0 5%,#ffffff59 50%,#fff0 95%);transform:translateX(-120%)}
+@media(prefers-reduced-motion:no-preference){
+.id{animation:rise .6s both}
+h1 span{animation:letter .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(.1s + var(--n)*.045s)}
+#intro{animation:rise .7s .5s both}
+svg g,svg .star,svg .glow{transform-box:fill-box}
+.front{animation:open .7s .25s cubic-bezier(.2,1.3,.4,1) both}
+.up{animation:up .95s cubic-bezier(.2,1.25,.4,1) both}
+.float{animation:float 5s 2s ease-in-out infinite}
+.glow{transform-origin:center;animation:glow 5s ease-in-out infinite}
+.star{transform-origin:center;animation:star 3.2s ease-in-out infinite both}
+nav{animation:rise .7s .9s both}
+.first::after{animation:sweep 6s 2.6s ease-in-out infinite both}
+details[open] pre{animation:rise .4s both}
+.act.ok{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes letter{from{opacity:0;transform:translateY(.7em) rotate(12deg) scale(.7)}}
+@keyframes open{from{transform:translateY(-20px) scaleY(.94)}}
+@keyframes up{from{transform:translateY(215px)}}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes glow{50%{transform:scale(1.12);opacity:.65}}
+@keyframes star{0%,100%{transform:scale(.2) rotate(-30deg);opacity:0}50%{transform:none;opacity:1}}
+@keyframes sweep{0%{transform:translateX(-120%)}30%,100%{transform:translateX(280%)}}
+@keyframes pop{40%{transform:scale(1.14)}}
+</style>
+</head>
+<body>
+<header>
+  <a class="id" id="handle" href="https://www.instagram.com/"></a>
+  <h1 id="title">두뜬의 비밀 서랍</h1>
+  <p id="intro"></p>
+  <svg viewBox="0 0 400 284" role="img" aria-label="열린 서랍에서 튀어나오는 영상, 마이크, 이미지, 프롬프트, 편집, AI 아이콘">
+    <defs>
+      <linearGradient id="g" x2="0" y2="1"><stop stop-color="#6d4860"/><stop offset="1" stop-color="#452c40"/></linearGradient>
+      <linearGradient id="m" x2="0" y2="1"><stop stop-color="#fff0e8"/><stop offset="1" stop-color="#c99a94"/></linearGradient>
+      <radialGradient id="l"><stop stop-color="#ff9a86" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a86" stop-opacity="0"/></radialGradient>
+      <clipPath id="in"><path d="M-20-20H420V240H-20Z"/></clipPath>
+    </defs>
+    <ellipse class="glow" cx="200" cy="120" rx="190" ry="130" fill="url(#l)"/>
+    <path d="M62 162H338L372 194H28Z" fill="#120b12"/>
+    <g clip-path="url(#in)">
+      <g class="up" style="animation-delay:0.55s"><g class="float" style="animation-delay:2.0s"><g transform="translate(76 98) rotate(-13) scale(0.95)" fill="none" stroke="#2a1114" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-42" y="-38" width="84" height="84" rx="22" fill="#120b12" opacity=".28" stroke="none"/><rect x="-42" y="-42" width="84" height="84" rx="22" fill="#b98aa6" stroke="none"/><rect x="-9" y="-26" width="18" height="31" rx="9"/><path d="M-18-5a18 18 0 0 0 36 0M0 13v12"/></g></g></g>
+      <g class="up" style="animation-delay:0.65s"><g class="float" style="animation-delay:2.7s"><g transform="translate(332 88) rotate(12) scale(0.95)" fill="none" stroke="#2a1114" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-42" y="-38" width="84" height="84" rx="22" fill="#120b12" opacity=".28" stroke="none"/><rect x="-42" y="-42" width="84" height="84" rx="22" fill="#ffcbb0" stroke="none"/><rect x="-24" y="-20" width="48" height="40" rx="8"/><circle cx="-9" cy="-6" r="4"/><path d="M-20 15L0 0l8 7 6-5 9 8"/></g></g></g>
+      <g class="up" style="animation-delay:0.8s"><g class="float" style="animation-delay:2.3s"><g transform="translate(200 66) rotate(-4) scale(1.22)" fill="none" stroke="#2a1114" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-42" y="-38" width="84" height="84" rx="22" fill="#120b12" opacity=".28" stroke="none"/><rect x="-42" y="-42" width="84" height="84" rx="22" fill="#ff9a86" stroke="none"/><path d="M-11-19L20 0-11 19Z" fill="#2a1114"/></g></g></g>
+      <g class="up" style="animation-delay:0.95s"><g class="float" style="animation-delay:3.1s"><g transform="translate(139 146) rotate(8) scale(0.92)" fill="none" stroke="#2a1114" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-42" y="-38" width="84" height="84" rx="22" fill="#120b12" opacity=".28" stroke="none"/><rect x="-42" y="-42" width="84" height="84" rx="22" fill="#f7e4dc" stroke="none"/><path d="M-16-21h32a9 9 0 0 1 9 9V6a9 9 0 0 1-9 9H-3l-12 10V15h-1a9 9 0 0 1-9-9v-18a9 9 0 0 1 9-9Z"/><path d="M-11-8h22M-11 3h12"/></g></g></g>
+      <g class="up" style="animation-delay:1.05s"><g class="float" style="animation-delay:2.5s"><g transform="translate(263 148) rotate(-9) scale(0.92)" fill="none" stroke="#2a1114" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-42" y="-38" width="84" height="84" rx="22" fill="#120b12" opacity=".28" stroke="none"/><rect x="-42" y="-42" width="84" height="84" rx="22" fill="#d9b5cb" stroke="none"/><circle cx="-13" cy="16" r="8"/><circle cx="13" cy="16" r="8"/><path d="M-9 9L13-25M9 9L-13-25"/></g></g></g>
+      <g class="up" style="animation-delay:1.15s"><g class="float" style="animation-delay:2.9s"><g transform="translate(201 164) rotate(3) scale(0.86)" fill="none" stroke="#fff0e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-42" y="-38" width="84" height="84" rx="22" fill="#120b12" opacity=".28" stroke="none"/><rect x="-42" y="-42" width="84" height="84" rx="22" fill="#94455c" stroke="none"/><path d="M-4-22Q-1-1 20 3-1 7-4 28-7 7-28 3-7-1-4-22Z" fill="#fff0e8" stroke="none"/><path d="M19-27Q20-17 30-16 20-15 19-5 18-15 8-16 18-17 19-27Z" fill="#fff0e8" stroke="none"/></g></g></g>
+    </g>
+    <g class="front">
+      <path d="M20 184H380L370 272a10 10 0 0 1-10 9H40a10 10 0 0 1-10-9Z" fill="url(#g)"/>
+      <path d="M20 184H380L379 191H21Z" fill="#a87792"/>
+      <path d="M158 233h84v8a16 16 0 0 1-16 16h-52a16 16 0 0 1-16-16Z" fill="#2b1928"/>
+      <rect x="150" y="225" width="100" height="13" rx="6.500" fill="url(#m)"/>
+    </g>
+    <g transform="translate(52 48) scale(1)"><path class="star" style="animation-delay:1.6s" d="M0-14Q2-2 14 0 2 2 0 14-2 2-14 0-2-2 0-14Z" fill="#ffd9cd"/></g><g transform="translate(346 34) scale(0.75)"><path class="star" style="animation-delay:2.3s" d="M0-14Q2-2 14 0 2 2 0 14-2 2-14 0-2-2 0-14Z" fill="#ffd9cd"/></g><g transform="translate(96 20) scale(0.5)"><path class="star" style="animation-delay:3s" d="M0-14Q2-2 14 0 2 2 0 14-2 2-14 0-2-2 0-14Z" fill="#ffd9cd"/></g><g transform="translate(316 66) scale(0.45)"><path class="star" style="animation-delay:2s" d="M0-14Q2-2 14 0 2 2 0 14-2 2-14 0-2-2 0-14Z" fill="#ffd9cd"/></g>
+  </svg>
+</header>
+<main>
+  <nav aria-label="종류별로 보기" id="tabs"></nav>
+  <ul id="list"></ul>
+</main>
+<footer><a class="id" id="handle2" href="https://www.instagram.com/"></a><div>각 도구의 이름과 상표는 해당 회사에 있습니다.</div></footer>
+<script src="content.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  document.title = PROFILE.title;
+  let n = 0;
+  $("title").setAttribute("aria-label", PROFILE.title);
+  $("title").innerHTML = PROFILE.title.split(" ").map(w => `<b aria-hidden="true">${[...w].map(c => `<span style="--n:${n++}">${esc(c)}</span>`).join("")}</b>`).join(" ");
+  $("intro").textContent = PROFILE.intro;
+  for (const id of ["handle", "handle2"]) {
+    $(id).textContent = "@" + PROFILE.handle;
+    $(id).href = "https://www.instagram.com/" + encodeURIComponent(PROFILE.handle) + "/";
+  }
+  const text = i => `<div>${i.badge ? `<p class="badge">${esc(i.badge)}</p>` : ""}<h2>${esc(i.title)}</h2><p>${esc(i.desc)}</p>${i.meta ? `<small>${esc(i.meta)}</small>` : ""}</div>`;
+  const draw = {
+    prompt: (i, n) => `<div class="row">${text(i)}<button class="act" data-copy="${n}" aria-label="${esc(i.title)} 복사">복사</button></div><details><summary>내용 보기</summary><pre>${esc(i.prompt)}</pre></details>`,
+    link: i => `<a class="row" href="${esc(i.url)}" target="_blank" rel="noopener">${text(i)}<span class="act">${esc(i.button || "열기")}</span></a>`,
+    guide: i => `<a class="row" href="${esc(i.url)}" target="_blank" rel="noopener">${text(i)}<span class="act">보기</span></a>`,
+    file: i => `<a class="row" href="${esc(i.file)}" download>${text(i)}<span class="act">받기</span></a>`,
+  };
+  $("list").innerHTML = ITEMS.map((i, n) => `<li data-type="${i.tab || i.type}"${n ? "" : ' class="first"'}>${draw[i.type](i, n)}</li>`).join("");
+
+  // 카드가 화면에 들어올 때 차례로 떠오름 (움직임 줄이기 설정이면 바로 표시)
+  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const enter = (li, delay) => {
+    li.style.opacity = "";
+    if (!calm) li.animate([{ opacity: 0, transform: "translateY(36px) rotate(-1.5deg) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 650, delay, fill: "backwards", easing: "cubic-bezier(.2,1.2,.4,1)" });
+  };
+  if (!calm && "IntersectionObserver" in window) {
+    const seen = new IntersectionObserver(es => {
+      let d = scrollY < 10 ? 1000 : 0;
+      for (const e of es) if (e.isIntersecting) { seen.unobserve(e.target); enter(e.target, d); d += 90; }
+    });
+    for (const li of $("list").children) { li.style.opacity = "0"; seen.observe(li); }
+  }
+
+  const tabs = [["all", "전체"], ["guide", "가이드"], ["prompt", "프롬프트"], ["link", "도구"], ["file", "파일"]]
+    .filter(([k]) => k === "all" || ITEMS.some(i => (i.tab || i.type) === k));
+  $("tabs").style.setProperty("--c", tabs.length);
+  $("tabs").innerHTML = "<i></i>" + tabs.map(([k, t]) => `<button data-k="${k}" aria-pressed="${k === "all"}">${t}</button>`).join("");
+  $("tabs").onclick = e => {
+    const k = e.target.dataset.k;
+    if (!k) return;
+    $("tabs").style.setProperty("--i", tabs.findIndex(t => t[0] === k));
+    for (const b of $("tabs").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.k === k);
+    let d = 0;
+    for (const li of $("list").children) {
+      li.hidden = k !== "all" && li.dataset.type !== k;
+      if (!li.hidden && li.style.opacity !== "0") enter(li, d++ * 45);
+    }
+  };
+
+  // 인스타 앱 안의 브라우저가 복사를 막으면 예전 방식으로 한 번 더 시도
+  const copy = async s => {
+    try { await navigator.clipboard.writeText(s); return true; } catch {}
+    const t = document.createElement("textarea");
+    t.value = s; t.readOnly = true; t.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px";
+    document.body.append(t); t.select(); t.setSelectionRange(0, s.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    t.remove();
+    return ok;
+  };
+  $("list").addEventListener("click", async e => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    const ok = await copy(ITEMS[b.dataset.copy].prompt);
+    if (!ok) b.closest("li").querySelector("details").open = true;
+    b.textContent = ok ? "복사됨" : "직접 복사";
+    b.classList.toggle("ok", ok);
+    setTimeout(() => { b.textContent = "복사"; b.classList.remove("ok"); }, 1800);
+  });
+}
+</script>
+</body>
+</html>
