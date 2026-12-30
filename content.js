@@ -12,15 +12,6 @@ const PROFILE = {
 // 광고비를 받은 자료에는 꼭 meta: "유료 광고 포함"을 남겨두세요.
 const NOTION = "https://glossy-zebra-f8e.notion.site/";
 const ITEMS = [
-  // 한시 광고: 기간이 끝나면 여기부터 "한시 광고 끝"까지 지우세요.
-  {
-    type: "link",
-    badge: "유료 광고 · CapCut",
-    title: "캡컷으로 영상 편집 자동화하기",
-    desc: "챗GPT에 말로 설명하면 캡컷이 편집 초안을 만들어줘요",
-    url: "https://www.capcut.com/tools/capcut-x-codex?utm_medium=social&utm_source=instagram&utm_campaign=RFFVshoppduddn_",
-  },
-  // 한시 광고 끝
   {
     type: "link",
     tab: "chat", // 분류 버튼에는 없고 "전체"에서만 보임
@@ -31,9 +22,24 @@ const ITEMS = [
     button: "입장",
     url: "https://open.kakao.com/o/gsODcs4d",
   },
+  // 한시 광고: 기간이 끝나면 여기부터 "한시 광고 끝"까지 지우세요.
+  {
+    type: "link",
+    badge: "유료 광고 · CapCut",
+    title: "캡컷으로 영상 편집 자동화하기",
+    desc: "챗GPT에 말로 설명하면 캡컷이 편집 초안을 만들어줘요",
+    url: "https://www.capcut.com/tools/capcut-x-codex?utm_medium=social&utm_source=instagram&utm_campaign=RFFVshoppduddn_",
+  },
+  // 한시 광고 끝
   {
     type: "guide",
     badge: "새 자료",
+    title: "클로드 코드로 영상 만드는 도구 15개",
+    desc: "설치 방법과 그대로 붙여넣을 문장까지 정리했어요",
+    url: NOTION + "446c398c0556811bbad9cd95ac8b20ed",
+  },
+  {
+    type: "guide",
     title: "SNS 운영 AI 직원 30명 설계도",
     desc: "리서치부터 대본, 편집, 승인까지 6개 팀을 만드는 프롬프트",
     url: NOTION + "444c398c055681b2b3c1cd4ccb795f64",
