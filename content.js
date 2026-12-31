@@ -34,6 +34,14 @@ const ITEMS = [
   {
     type: "guide",
     badge: "새 자료",
+    title: "새해에 클로드로 만들어둘 프롬프트 4가지",
+    desc: "영상 편집자, 콘텐츠 상황판, 클로드 대청소, 야간 근무",
+    url: NOTION + "447c398c05568163adf1f6903519b36f",
+    tab: "prompt",
+  },
+  {
+    type: "guide",
+    badge: "새 자료",
     title: "클로드 코드로 영상 만드는 도구 15개",
     desc: "설치 방법과 그대로 붙여넣을 문장까지 정리했어요",
     url: NOTION + "446c398c0556811bbad9cd95ac8b20ed",
