@@ -127,7 +127,7 @@ details[open] pre{animation:rise .4s both}
   <nav aria-label="종류별로 보기" id="tabs"></nav>
   <ul id="list"></ul>
 </main>
-<footer><a class="id" id="handle2" href="https://www.instagram.com/"></a><div>각 도구의 이름과 상표는 해당 회사에 있습니다.</div></footer>
+<footer><a class="id" id="handle2" href="https://www.instagram.com/"></a><div>각 도구의 이름과 상표는 해당 회사에 있습니다.</div><div>방문자 수와 클릭 수를 세기 위해 구글 애널리틱스와 쿠키를 사용합니다.</div></footer>
 <script src="content.js"></script>
 <script>
 {
@@ -192,10 +192,28 @@ details[open] pre{animation:rise .4s both}
     t.remove();
     return ok;
   };
+  // 방문자 수와 카드별 클릭 수 (구글 애널리틱스). 공개 주소에서만 기록
+  let track = () => {};
+  if (location.hostname === "shoppduddn.github.io") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", "G-1MLV0ZF6CK", { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-1MLV0ZF6CK";
+    document.head.append(s);
+    track = (type, title) => gtag("event", "select_content", { content_type: type, content_id: title });
+  }
+  $("list").addEventListener("click", e => {
+    const a = e.target.closest("a.row");
+    if (a) track("카드 클릭", a.querySelector("h2").textContent);
+  });
+
   $("list").addEventListener("click", async e => {
     const b = e.target.closest("[data-copy]");
     if (!b) return;
     const ok = await copy(ITEMS[b.dataset.copy].prompt);
+    if (ok) track("프롬프트 복사", ITEMS[b.dataset.copy].title);
     if (!ok) b.closest("li").querySelector("details").open = true;
     b.textContent = ok ? "복사됨" : "직접 복사";
     b.classList.toggle("ok", ok);
